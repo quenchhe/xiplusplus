@@ -2,6 +2,11 @@
 
 The first CCCP-compliant programming language !
 
+## Website
+
+Visit the [x++ showcase site](https://quenchhe.github.io/xiplusplus/) for an
+introduction, script examples, and release downloads.
+
 ## Build
 
 ```powershell

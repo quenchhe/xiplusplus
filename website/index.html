@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet x++, a small interpreted language written in Rust.">
+    <title>x++ — a small language, from scratch</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #10131d;
+        color: #f3f4f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 75% 0%, #31245b 0, transparent 38rem),
+          #10131d;
+      }
+
+      a { color: inherit; }
+
+      .wrap {
+        width: min(100% - 2rem, 940px);
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.4rem 0;
+      }
+
+      .brand {
+        color: #c4b5fd;
+        font-weight: 800;
+        font-size: 1.25rem;
+        text-decoration: none;
+      }
+
+      nav { display: flex; gap: 1.2rem; }
+      nav a { color: #c7c9d4; text-decoration: none; }
+      nav a:hover { color: white; }
+
+      .hero {
+        padding: 6rem 0 5rem;
+        max-width: 720px;
+      }
+
+      .eyebrow {
+        color: #a78bfa;
+        font-size: .82rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: .8rem 0 1rem;
+        font-size: clamp(3.2rem, 10vw, 6.5rem);
+        letter-spacing: -.08em;
+        line-height: .95;
+      }
+
+      h1 span { color: #a78bfa; }
+
+      .intro {
+        max-width: 620px;
+        color: #c7c9d4;
+        font-size: 1.2rem;
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .8rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: .8rem 1.2rem;
+        border: 1px solid #62548e;
+        border-radius: .65rem;
+        background: #a78bfa;
+        color: #171322;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .button:hover { background: #c4b5fd; }
+      .button.secondary { background: transparent; color: #f3f4f8; }
+      .button.secondary:hover { border-color: #a78bfa; }
+
+      section { padding: 2.8rem 0; }
+      h2 { margin: 0 0 1.4rem; font-size: 1.8rem; }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.3rem;
+        border: 1px solid #2b3040;
+        border-radius: .8rem;
+        background: #191d29;
+      }
+
+      .card h3 { margin: 0 0 .5rem; }
+      .card p { margin: 0; color: #b6bac8; line-height: 1.6; }
+
+      .examples {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 1.1rem;
+        border: 1px solid #2b3040;
+        border-radius: .7rem;
+        background: #090b11;
+        color: #d8caff;
+        font-size: .9rem;
+        line-height: 1.6;
+      }
+
+      code { font-family: Consolas, "Cascadia Code", monospace; }
+
+      .run {
+        margin-top: 1.5rem;
+        padding: 1rem 1.2rem;
+        border-left: 3px solid #a78bfa;
+        background: #191d29;
+        color: #d8d9e1;
+      }
+
+      footer {
+        margin-top: 2rem;
+        padding: 2rem 0;
+        border-top: 1px solid #2b3040;
+        color: #aeb2c0;
+      }
+
+      footer a { color: #c4b5fd; }
+
+      @media (max-width: 520px) {
+        header { align-items: flex-start; gap: 1rem; }
+        nav { flex-wrap: wrap; justify-content: flex-end; gap: .7rem; }
+        .hero { padding: 4rem 0 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#top">x++</a>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#examples">Examples</a>
+          <a href="https://github.com/quenchhe/xiplusplus">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="title">
+          <div class="eyebrow">A tiny language with big ideas</div>
+          <h1 id="title">Say hello to <span>x++</span></h1>
+          <p class="intro">
+            x++ is a small, dynamically typed interpreted language written in Rust.
+            It has familiar arithmetic, variables, functions, closures, and a few
+            Chinese keywords. Write a script, run it with <code>xpp</code>, and see
+            how an interpreter works.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/quenchhe/xiplusplus/releases/latest/download/xpp-x86_64-pc-windows-msvc.zip">
+              Download for Windows
+            </a>
+            <a class="button secondary" href="https://github.com/quenchhe/xiplusplus/releases/latest">
+              All downloads
+            </a>
+          </div>
+        </section>
+
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">What is x++?</h2>
+          <div class="features">
+            <article class="card">
+              <h3>Small and approachable</h3>
+              <p>A compact language with a readable grammar and no setup-heavy toolchain for running scripts.</p>
+            </article>
+            <article class="card">
+              <h3>Made to learn</h3>
+              <p>Follow the source from lexer to parser to tree-walking evaluator, all written in Rust.</p>
+            </article>
+            <article class="card">
+              <h3>Useful building blocks</h3>
+              <p>Try lexical scopes, first-class functions, closures, recursion, and short-circuit logic.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">A few scripts</h2>
+          <div class="examples">
+            <article class="card">
+              <h3>Arithmetic</h3>
+              <pre><code>打印(1 + 2 * 3);
+打印(7 / 2);
+打印("x" + "++");</code></pre>
+            </article>
+            <article class="card">
+              <h3>Functions and recursion</h3>
+              <pre><code>fn factorial(n) {
+    如果 n &lt;= 1 {
+        返回 1;
+    }
+    返回 n * factorial(n - 1);
+}
+
+打印(factorial(5));</code></pre>
+            </article>
+            <article class="card">
+              <h3>Loops</h3>
+              <pre><code>let i = 1;
+let sum = 0;
+当 i &lt;= 10 {
+    sum = sum + i;
+    i = i + 1;
+}
+打印("sum: " + str(sum));</code></pre>
+            </article>
+          </div>
+          <div class="run">
+            Run a script from PowerShell with
+            <code>.\xpp.exe run .\your-script.xpp</code>.
+          </div>
+        </section>
+
+        <section aria-labelledby="start-title">
+          <h2 id="start-title">Ready to try it?</h2>
+          <p class="intro">
+            Download the latest Windows build, or open the releases page to choose
+            macOS or Linux. The language specification and source code are on GitHub.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/quenchhe/xiplusplus/releases/latest/download/xpp-x86_64-pc-windows-msvc.zip">
+              Get the latest xpp
+            </a>
+            <a class="button secondary" href="https://github.com/quenchhe/xiplusplus/blob/main/docs/SPEC.md">
+              Read the language spec
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        x++ is an open-source project.
+        <a href="https://github.com/quenchhe/xiplusplus">Explore it on GitHub</a>.
+      </footer>
+    </div>
+  </body>
+</html>
