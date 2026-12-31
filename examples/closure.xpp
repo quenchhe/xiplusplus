@@ -1,0 +1,12 @@
+fn counter() {
+    let count = 0;
+    fn next() {
+        count = count + 1;
+        返回 count;
+    }
+    返回 next;
+}
+
+let c = counter();
+打印(c());
+打印(c());
